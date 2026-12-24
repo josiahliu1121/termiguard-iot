@@ -179,7 +179,7 @@ export interface ForecastModelMetrics {
 
 export interface SystemStatus {
   gatewayOnline: boolean
-  gatewayBackhaul: '5G' | '4G/LTE' | 'Offline'
+  gatewayBackhaul: '4G LTE' | '4G/LTE' | '5G' | 'Offline'
   masterConnected: boolean
   activeStationsCount: number
   totalStationsCount: number

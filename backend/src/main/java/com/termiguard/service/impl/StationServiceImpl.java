@@ -91,7 +91,7 @@ public class StationServiceImpl implements StationService {
                     .moistureThreshold(request.getMoistureThreshold() != null ? BigDecimal.valueOf(request.getMoistureThreshold()) : BigDecimal.valueOf(65.0))
                     .samplingFrequencyMinutes(request.getSamplingFrequencyMinutes() != null ? request.getSamplingFrequencyMinutes() : 15)
                     .heartbeatIntervalHours(request.getHeartbeatIntervalHours() != null ? request.getHeartbeatIntervalHours() : 24)
-                    .isSolarPowered(request.getIsSolarPowered() != null ? request.getIsSolarPowered() : "master".equalsIgnoreCase(request.getType()))
+                    .isSolarPowered(request.getIsSolarPowered() != null ? request.getIsSolarPowered() : false)
                     .installedAt(now)
                     .threatIndex(request.getThreatIndex() != null ? request.getThreatIndex() : 10)
                     .threatLevel(request.getThreatLevel() != null ? request.getThreatLevel() : "Safe")

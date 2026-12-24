@@ -23,14 +23,14 @@ This guide explains how to deploy the complete 4-container **TermaGuard.AI** sta
 Open your **WSL Ubuntu** terminal:
 
 ```bash
-# Option 1: Run directly from the Windows drive
-cd "/mnt/d/重要文件/IDP project"
+# Option 1: Run directly from your Windows project folder
+cd "/mnt/d/path/to/termiguard-iot"
 
 # Option 2 (Faster I/O on WSL2): Copy or clone into Linux home directory
 # git clone https://github.com/josiahliu1121/termiguard-iot.git ~/termiguard-iot
 # cd ~/termiguard-iot
 
-# Optional: customize ports or MySQL password
+# Optional: customize ports or MySQL password (change MYSQL_ROOT_PASSWORD before public VPS deployment)
 cp .env.example .env
 
 # Build and start all 4 containers
@@ -62,8 +62,8 @@ On the **first startup** (when the `mysql_data` volume is empty), MySQL automati
 - `docker/mysql/init/01-init-termiguard.sql`
 
 This creates `termiguard_db`, builds all 5 tables (`stations`, `events`, `verification_cases`, `alerts`, `gateway_info`), and seeds:
-- 1 Gateway Tower (`GW-RMB-5G-01`)
-- 5 Bait Stations (`ST-00` Master Hub + `ST-01` to `ST-04`)
+- 1 4G LTE Uplink Metadata Entry (`GW-RMB-4G-01`)
+- 4 Zone A Cluster Bait Stations (`ST-00` Master Hub + `ST-01` to `ST-03` Peripherals) + 1 Unassigned Auto-Discovery Demo Station (`ST-04`)
 - 3 Verification Cases + 1 Active Incident Alert
 - 34 Fresh Telemetry Events with dynamic `DATE_SUB(NOW(), ...)` timestamps
 

@@ -8,7 +8,7 @@
 
 ## 🗄️ Database Architecture: Two Primary Tables
 
-The cloud backend (TimescaleDB / PostgreSQL) stores and processes all plantation data across **two discrete tables**:
+The cloud backend (MySQL 8.0 InnoDB) stores and processes all plantation data across **two primary tables** (alongside `verification_cases`, `alerts`, and `gateway_info`):
 
 ### 1. Station Information Table (`stations`)
 Stores static and user-configurable hardware node metadata:
@@ -16,7 +16,7 @@ Stores static and user-configurable hardware node metadata:
 - **`code`**: Visual identifier (`ST-00 (Master)`, `ST-01`, etc.)
 - **`name` / `description`**: User-defined descriptive notes
 - **`coordinates`**: Geographic `[latitude, longitude]`
-- **`station_type`**: `'master'` (LoRaWAN + Solar) vs. `'peripheral'` (SX1262 LoRa relay)
+- **`station_type`**: `'master'` (P2P LoRa + 4G LTE Cat-1, battery-only) vs. `'peripheral'` (Heltec V4 SX1262 P2P LoRa relay)
 - **`plantation_zone`**: Forestry zone (`Zone A - Center Core`, etc.)
 - **`tree_tag`**: Monitored Paulownia tree ID (`PW-RMB-0101` to `PW-RMB-0122`)
 - **`moisture_threshold`**: Configurable wake threshold (default `65.0%`)
@@ -24,8 +24,8 @@ Stores static and user-configurable hardware node metadata:
 
 ---
 
-### 2. Event Table (`events` / Time-Series Hypertable)
-Stores the append-only stream of telemetry updates forwarded by the LoRaWAN gateway:
+### 2. Event Table (`events` / Time-Series Telemetry)
+Stores the append-only stream of telemetry updates forwarded by the 4G LTE master hub over stateless HTTPS POST:
 - **`event_id`** (PK): Unique record identifier
 - **`station_id`** (FK): References `stations.station_id`
 - **`timestamp`**: Time of capture / transmission

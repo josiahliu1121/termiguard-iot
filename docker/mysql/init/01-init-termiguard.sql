@@ -188,7 +188,7 @@ CREATE TABLE gateway_info (
   name VARCHAR(128) NOT NULL,
   latitude DECIMAL(10, 7) NOT NULL,
   longitude DECIMAL(10, 7) NOT NULL,
-  backhaul VARCHAR(32) NOT NULL DEFAULT '5G',
+  backhaul VARCHAR(32) NOT NULL DEFAULT '4G LTE',
   signal_dbm INT NOT NULL DEFAULT -68,
   ip_address VARCHAR(64) NOT NULL DEFAULT '10.244.18.2',
   is_online BOOLEAN NOT NULL DEFAULT TRUE,
@@ -199,11 +199,11 @@ CREATE TABLE gateway_info (
 -- INITIAL SEED DATA (Dynamic relative timestamps via DATE_SUB)
 -- ============================================================================
 
--- Seed 1: Gateway Tower
+-- Seed 1: 4G LTE Cellular Uplink Metadata (SIMCom A7670E on Master Hub)
 INSERT INTO gateway_info (id, name, latitude, longitude, backhaul, signal_dbm, ip_address, is_online)
-VALUES ('GW-RMB-5G-01', 'Rembau Gateway Tower (SX1302 + 5G)', 2.5898500, 102.0918000, '5G', -68, '10.244.18.2', TRUE);
+VALUES ('GW-RMB-4G-01', 'Rembau 4G LTE Uplink (SIMCom A7670E)', 2.5898500, 102.0918000, '4G LTE', -68, '10.244.18.2', TRUE);
 
--- Seed 2: Five Initial Plantation Bait Stations
+-- Seed 2: Zone A 4-Station Cluster (ST-00 Master + ST-01..ST-03 Peripherals) + ST-04 Auto-Discovery Demo
 INSERT INTO stations (
   id, code, name, description, type, latitude, longitude,
   plantation_zone, tree_tag, is_profile_complete, moisture_threshold,
@@ -214,9 +214,9 @@ INSERT INTO stations (
 ) VALUES
 (
   'ST-00', 'ST-00', 'Central Hub Station (Master)',
-  'Central solar-powered hub station with LoRa P2P concentrator and LoRaWAN uplink to 5G gateway.',
+  'Central battery-powered 4G master hub aggregating raw P2P LoRa packets from 3 peripheral stations over SIMCom A7670E 4G LTE HTTPS POST.',
   'master', 2.5895200, 102.0915500, 'Zone A - Center Core', 'PW-RMB-0101',
-  TRUE, 65.00, 15, 24, TRUE, DATE_SUB(NOW(), INTERVAL 60 DAY),
+  TRUE, 65.00, 15, 24, FALSE, DATE_SUB(NOW(), INTERVAL 60 DAY),
   12, 'Safe', 0, 6, '0/6 triggers - Gated Asleep (Normal Baseline)',
   DATE_SUB(NOW(), INTERVAL 2 HOUR), 'verified_clean', DATE_SUB(NOW(), INTERVAL 3 DAY), DATE_SUB(NOW(), INTERVAL 3 DAY),
   'Ju Esen (Field Technician)', NULL

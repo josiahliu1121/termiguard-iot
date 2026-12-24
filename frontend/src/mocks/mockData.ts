@@ -23,7 +23,7 @@ export const STATIONS_TABLE: StationInfo[] = [
     id: 'ST-00',
     code: 'ST-00',
     name: 'Central Hub Station (Master)',
-    description: 'Central solar-powered hub station with LoRa P2P concentrator and LoRaWAN uplink to 5G gateway.',
+    description: 'Central battery-powered 4G master hub aggregating raw P2P LoRa packets from 3 peripheral stations over SIMCom A7670E 4G LTE HTTPS POST.',
     type: 'master',
     coordinates: [2.58952, 102.09155],
     plantationZone: 'Zone A - Center Core',
@@ -32,7 +32,7 @@ export const STATIONS_TABLE: StationInfo[] = [
     moistureThreshold: MOISTURE_TRIGGER_THRESHOLD,
     samplingFrequencyMinutes: 15,
     heartbeatIntervalHours: 24,
-    isSolarPowered: true,
+    isSolarPowered: false,
     installedAt: '2026-08-15 10:00:00',
     threatIndex: 12,
     threatLevel: 'Safe',
@@ -262,12 +262,12 @@ export function createInitialEventsTable(): StationEvent[] {
   return events.sort((a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime())
 }
 
-// Gateway Base Info
+// 4G LTE Cellular Uplink Base Info
 export const GATEWAY_INFO = {
-  id: 'GW-RMB-5G-01',
-  name: 'Rembau Gateway Tower (SX1302 + 5G)',
+  id: 'GW-RMB-4G-01',
+  name: 'Rembau 4G LTE Uplink (SIMCom A7670E)',
   coordinates: [2.58985, 102.09180] as [number, number],
-  backhaul: '5G' as const,
+  backhaul: '4G LTE' as const,
   signalDbm: -68,
   ip: '10.244.18.2'
 }
@@ -304,7 +304,7 @@ export const SYSTEM_METRICS = FORECAST_MODEL_METRICS
 
 export const INITIAL_SYSTEM_STATUS: SystemStatus = {
   gatewayOnline: true,
-  gatewayBackhaul: '5G',
+  gatewayBackhaul: '4G LTE',
   masterConnected: true,
   activeStationsCount: 5,
   totalStationsCount: 5,

@@ -39,7 +39,7 @@ public class SystemServiceImpl implements SystemService {
 
         return SystemStatusDto.builder()
                 .gatewayOnline(gw != null ? gw.getIsOnline() : true)
-                .gatewayBackhaul(gw != null && gw.getBackhaul() != null ? gw.getBackhaul() : "5G")
+                .gatewayBackhaul(gw != null && gw.getBackhaul() != null ? gw.getBackhaul() : "4G LTE")
                 .masterConnected(true)
                 .activeStationsCount(total)
                 .totalStationsCount(total)
