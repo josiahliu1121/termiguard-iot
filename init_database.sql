@@ -36,7 +36,7 @@ CREATE TABLE stations (
   moisture_threshold DECIMAL(5, 2) NOT NULL DEFAULT 65.00, -- Awakens acoustic circuit at >= 65%
   sampling_frequency_minutes INT NOT NULL DEFAULT 15, -- 15-min sampling cadence when active
   heartbeat_interval_hours INT NOT NULL DEFAULT 24,   -- 24-hr daily sleep keepalive interval
-  is_solar_powered BOOLEAN NOT NULL DEFAULT FALSE,    -- Solar hub (true) vs LiSOCl2 battery (false)
+  is_solar_powered BOOLEAN NOT NULL DEFAULT FALSE,    -- Sealed 18650 battery-only architecture (false)
   installed_at DATETIME NOT NULL,                     -- Date of deployment
   
   -- Rolling Window & Continuous Threat Metrics (ITI: 0-100)
@@ -185,7 +185,7 @@ CREATE TABLE alerts (
 ) ENGINE=InnoDB;
 
 -- ============================================================================
--- 5. TABLE: gateway_info (Concentrator Gateway Tower Status)
+-- 5. TABLE: gateway_info (4G LTE Cellular Uplink Metadata)
 -- ============================================================================
 CREATE TABLE gateway_info (
   id VARCHAR(64) PRIMARY KEY,                         -- E.g. 'GW-RMB-4G-01'

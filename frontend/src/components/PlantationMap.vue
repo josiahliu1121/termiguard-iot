@@ -4,6 +4,7 @@ import L from 'leaflet'
 import { usePlantationStore } from '@/stores/plantationStore'
 import { GATEWAY_INFO } from '@/mocks/mockData'
 import { useI18n } from '@/i18n'
+import { useTheme } from '@/composables/useTheme'
 import type { Station } from '@/types'
 import { Plus, ZoomIn } from '@lucide/vue'
 
@@ -21,6 +22,7 @@ const emit = defineEmits<{
 
 const store = usePlantationStore()
 const { locale, t, translateLevel, translateWindowSummary, formatCleanTimeAgo } = useI18n()
+const { theme, isDark } = useTheme()
 const mapContainer = ref<HTMLElement | null>(null)
 let map: L.Map | null = null
 let stationMarkersGroup: L.LayerGroup | null = null
@@ -31,7 +33,8 @@ const activeMapMode = ref<'satellite' | 'streets'>('satellite')
 const tileLayers = {
   satellite: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
   googleHybrid: 'https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}',
-  dark: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
+  dark: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+  light: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png'
 }
 
 function getTierColor(tier: Station['confidenceTier']) {
@@ -76,9 +79,11 @@ function setTileMode(mode: 'satellite' | 'streets') {
     map.removeLayer(currentTileLayer)
   }
 
-  const url = mode === 'satellite' ? tileLayers.satellite : tileLayers.dark
+  const url = mode === 'satellite'
+    ? tileLayers.satellite
+    : (isDark.value ? tileLayers.dark : tileLayers.light)
   currentTileLayer = L.tileLayer(url, {
-    attribution: mode === 'satellite' ? 'Satellite Imagery' : 'CartoDB Dark'
+    attribution: mode === 'satellite' ? 'Satellite Imagery' : (isDark.value ? 'CartoDB Dark' : 'CartoDB Voyager')
   }).addTo(map)
 }
 
@@ -152,7 +157,7 @@ function renderNetwork() {
           style="background-color: ${color}; border-color: ${isSelected ? '#ffffff' : station.isProfileComplete === false ? '#818cf8' : 'rgba(255,255,255,0.4)'}; box-shadow: 0 0 14px ${color};">
           ${isMaster ? '★' : station.code.replace('ST-0', '').replace('ST-', '')}
         </div>
-        ${isMaster ? `<div class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-amber-400 rounded-full border border-slate-900 flex items-center justify-center text-[8px] text-slate-950 font-bold" title="${t('map.solarPowered')}">☀</div>` : ''}
+        ${isMaster ? `<div class="absolute -top-1.5 -right-2 px-1 h-3.5 bg-amber-400 rounded-full border border-slate-900 flex items-center justify-center text-[7px] text-slate-950 font-black tracking-tighter" title="${t('map.solarPowered')}">4G</div>` : ''}
       </div>
     `
 
@@ -276,6 +281,13 @@ watch(locale, () => {
   renderNetwork()
 })
 
+watch(theme, () => {
+  if (activeMapMode.value === 'streets') {
+    setTileMode('streets')
+  }
+  renderNetwork()
+})
+
 onMounted(() => {
   nextTick(() => {
     initMap()
@@ -306,7 +318,7 @@ onMounted(() => {
           class="px-2.5 py-1 rounded text-[11px] font-medium transition"
           :class="activeMapMode === 'streets' ? 'bg-emerald-600 text-white font-semibold' : 'text-slate-400 hover:text-white'"
         >
-          {{ $t('map.darkMap') }}
+          {{ isDark ? $t('map.darkMap') : $t('map.lightMap') }}
         </button>
       </div>
     </div>

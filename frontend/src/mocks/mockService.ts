@@ -86,7 +86,7 @@ export const mockService = {
       moistureThreshold: newStation.moistureThreshold || 65.0,
       samplingFrequencyMinutes: newStation.samplingFrequencyMinutes || 15,
       heartbeatIntervalHours: newStation.heartbeatIntervalHours || 24,
-      isSolarPowered: newStation.type === 'master',
+      isSolarPowered: false,
       installedAt: newStation.installedAt || now,
       threatIndex: newStation.threatIndex ?? 10,
       threatLevel: newStation.threatLevel ?? 'Safe',

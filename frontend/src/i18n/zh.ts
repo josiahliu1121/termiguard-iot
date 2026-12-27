@@ -10,6 +10,13 @@ export const zh: MessageSchema = {
     shortZh: '中文',
     shortMs: 'BM'
   },
+  theme: {
+    label: '外观主题',
+    day: '日间',
+    night: '夜间',
+    switchToDay: '切换至日间模式',
+    switchToNight: '切换至夜间模式'
+  },
   common: {
     safe: '安全',
     low: '低风险',
@@ -78,7 +85,8 @@ export const zh: MessageSchema = {
     footerPilot: '泡桐林地下白蚁早期预警试点项目',
     footerOrg: 'Green Afforestation International Network (Revongen)',
     footerProject: '综合设计项目 (IDP) 2026',
-    footerStack: 'SX1262 LoRa 中继 • FastAPI 机器学习 • Vue 3'
+    footerStack: 'SX1262 LoRa 中继 • FastAPI 机器学习 • Vue 3',
+    downloadManual: '下载用户手册 (PDF)'
   },
   nav: {
     farmBlock: '林茂农场泡桐种植区',
@@ -98,7 +106,9 @@ export const zh: MessageSchema = {
     events: '遥测事件日志',
     alerts: '应急 SOP 与告警',
     analytics: 'AI 预测与分析',
-    architecture: '系统架构'
+    architecture: '系统架构',
+    userManual: '用户手册',
+    userManualTitle: '下载 TermaGuard.AI 用户使用手册 (PDF)'
   },
   stationCard: {
     safeGatedAsleep: '安全（门控休眠）',
@@ -187,6 +197,7 @@ export const zh: MessageSchema = {
     block: '（林茂农场 A 区）',
     satellite: '卫星影像',
     darkMap: '深色地图',
+    lightMap: '街道地图',
     addStation: '添加站点',
     resetView: '重置地图视角',
     legendSafe: '安全 / 基线',
@@ -321,7 +332,7 @@ export const zh: MessageSchema = {
     standbyGated: '0 µA 待机 • 门控关闭',
     lastPrefix: '最近：',
     solarPack: '双节 18650 锂电池',
-    batteryPack: '亚硫酰氯锂电池组',
+    batteryPack: '单节 18650 锂电池',
     editHardwareTitle: '编辑硬件与站点参数',
     logAuditTitle: '记录现场巡检 / 真实标签核查'
   },

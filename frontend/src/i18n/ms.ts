@@ -10,6 +10,13 @@ export const ms: MessageSchema = {
     shortZh: '中文',
     shortMs: 'BM'
   },
+  theme: {
+    label: 'Tema Paparan',
+    day: 'Siang',
+    night: 'Malam',
+    switchToDay: 'Tukar ke Mod Siang',
+    switchToNight: 'Tukar ke Mod Malam'
+  },
   common: {
     safe: 'Selamat',
     low: 'Rendah',
@@ -78,7 +85,8 @@ export const ms: MessageSchema = {
     footerPilot: 'Projek Rintis Amaran Awal Perladangan Paulownia',
     footerOrg: 'Green Afforestation International Network (Revongen)',
     footerProject: 'Projek Reka Bentuk Bersepadu (IDP) 2026',
-    footerStack: 'Geganti LoRa SX1262 • FastAPI ML • Vue 3'
+    footerStack: 'Geganti LoRa SX1262 • FastAPI ML • Vue 3',
+    downloadManual: 'Muat Turun Manual Pengguna (PDF)'
   },
   nav: {
     farmBlock: 'Blok Paulownia Ladang Rembau',
@@ -98,7 +106,9 @@ export const ms: MessageSchema = {
     events: 'Acara Telemetri',
     alerts: 'SOP Tindak Balas & Amaran',
     analytics: 'Analitik Ramalan AI',
-    architecture: 'Seni Bina Sistem'
+    architecture: 'Seni Bina Sistem',
+    userManual: 'Manual Pengguna',
+    userManualTitle: 'Muat Turun Manual Pengguna TermaGuard.AI (PDF)'
   },
   stationCard: {
     safeGatedAsleep: 'Selamat (Tidur Berpintu)',
@@ -187,6 +197,7 @@ export const ms: MessageSchema = {
     block: '(Blok A Ladang Rembau)',
     satellite: 'Satelit',
     darkMap: 'Peta Gelap',
+    lightMap: 'Peta Jalan',
     addStation: 'Tambah Stesen',
     resetView: 'Set Semula Paparan Peta',
     legendSafe: 'Selamat / Garis Dasar',
@@ -321,7 +332,7 @@ export const ms: MessageSchema = {
     standbyGated: '0 µA Tunggu Sedia • Berpintu',
     lastPrefix: 'Terkini:',
     solarPack: '2x 18650 Li-ion',
-    batteryPack: 'Pek Li-SOCl2',
+    batteryPack: '1x 18650 Li-ion',
     editHardwareTitle: 'Sunting Parameter Perkakasan & Stesen',
     logAuditTitle: 'Rekod Pemeriksaan Lapangan / Audit Kebenaran'
   },

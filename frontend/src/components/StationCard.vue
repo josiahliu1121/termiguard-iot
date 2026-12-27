@@ -4,7 +4,6 @@ import type { Station } from '@/types'
 import { useI18n } from '@/i18n'
 import {
   Radio,
-  Sun,
   Battery,
   BatteryCharging,
   Droplets,
@@ -94,7 +93,7 @@ const tierConfig = computed(() => {
             <div class="flex items-center gap-1.5">
               <h4 class="font-bold text-white text-sm">{{ station.code }}</h4>
               <span v-if="station.type === 'master'" class="flex items-center gap-1 px-1.5 py-0.2 rounded bg-amber-950 text-amber-400 text-[10px] font-semibold border border-amber-800">
-                <Sun :size="10" /> {{ $t('common.masterHub') }}
+                <Radio :size="10" /> {{ $t('common.masterHub') }}
               </span>
               <span v-else-if="station.isProfileComplete === false" class="px-1.5 py-0.2 rounded bg-indigo-950 text-indigo-300 text-[9px] font-bold border border-indigo-700/60 uppercase">
                 {{ $t('common.newGoLive') }}

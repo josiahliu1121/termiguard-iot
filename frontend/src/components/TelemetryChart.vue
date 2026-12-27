@@ -16,6 +16,7 @@ import {
 import { Line } from 'vue-chartjs'
 import type { TelemetryRecord } from '@/types'
 import { useI18n } from '@/i18n'
+import { useTheme } from '@/composables/useTheme'
 import { Activity, Droplets, Moon } from '@lucide/vue'
 
 ChartJS.register(Title, Tooltip, Legend, LineElement, LinearScale, PointElement, CategoryScale, Filler)
@@ -27,6 +28,7 @@ const props = defineProps<{
 }>()
 
 const { t } = useI18n()
+const { isDark } = useTheme()
 const activeTab = ref<'moisture_battery' | 'acoustic'>('moisture_battery')
 
 // Slice last 24 events
@@ -121,40 +123,43 @@ const chartData = computed<ChartData<'line'>>(() => {
   }
 })
 
-const chartOptions: ChartOptions<'line'> = {
-  responsive: true,
-  maintainAspectRatio: false,
-  plugins: {
-    legend: {
-      position: 'top',
-      labels: {
-        color: '#94a3b8',
-        boxWidth: 12,
-        font: { size: 11 }
+const chartOptions = computed<ChartOptions<'line'>>(() => {
+  const dark = isDark.value
+  return {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: 'top',
+        labels: {
+          color: dark ? '#94a3b8' : '#475569',
+          boxWidth: 12,
+          font: { size: 11 }
+        }
+      },
+      tooltip: {
+        backgroundColor: dark ? '#0f172a' : '#ffffff',
+        titleColor: dark ? '#f8fafc' : '#0f172a',
+        bodyColor: dark ? '#cbd5e1' : '#334155',
+        borderColor: dark ? '#334155' : '#cbd5e1',
+        borderWidth: 1,
+        padding: 10
       }
     },
-    tooltip: {
-      backgroundColor: '#0f172a',
-      titleColor: '#f8fafc',
-      bodyColor: '#cbd5e1',
-      borderColor: '#334155',
-      borderWidth: 1,
-      padding: 10
-    }
-  },
-  scales: {
-    x: {
-      grid: { color: '#1e293b' },
-      ticks: { color: '#64748b', font: { size: 10 } }
-    },
-    y: {
-      min: 0,
-      max: 100,
-      grid: { color: '#1e293b' },
-      ticks: { color: '#64748b', font: { size: 10 } }
+    scales: {
+      x: {
+        grid: { color: dark ? '#1e293b' : '#e2e8f0' },
+        ticks: { color: dark ? '#64748b' : '#475569', font: { size: 10 } }
+      },
+      y: {
+        min: 0,
+        max: 100,
+        grid: { color: dark ? '#1e293b' : '#e2e8f0' },
+        ticks: { color: dark ? '#64748b' : '#475569', font: { size: 10 } }
+      }
     }
   }
-}
+})
 </script>
 
 <template>

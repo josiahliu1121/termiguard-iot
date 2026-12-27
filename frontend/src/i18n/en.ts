@@ -8,6 +8,13 @@ export const en = {
     shortZh: '中文',
     shortMs: 'BM'
   },
+  theme: {
+    label: 'Appearance',
+    day: 'Day',
+    night: 'Night',
+    switchToDay: 'Switch to Day Mode',
+    switchToNight: 'Switch to Night Mode'
+  },
   common: {
     safe: 'Safe',
     low: 'Low',
@@ -76,7 +83,8 @@ export const en = {
     footerPilot: 'Paulownia Afforestation Early-Warning Pilot',
     footerOrg: 'Green Afforestation International Network (Revongen)',
     footerProject: 'Integrated Design Project (IDP) 2026',
-    footerStack: 'SX1262 LoRa Relay • FastAPI ML • Vue 3'
+    footerStack: 'SX1262 LoRa Relay • FastAPI ML • Vue 3',
+    downloadManual: 'Download User Manual (PDF)'
   },
   nav: {
     farmBlock: 'Rembau Farm Paulownia Block',
@@ -96,7 +104,9 @@ export const en = {
     events: 'Telemetry Events',
     alerts: 'Response SOP & Alerts',
     analytics: 'Predictive Analytics',
-    architecture: 'System Architecture'
+    architecture: 'System Architecture',
+    userManual: 'User Manual',
+    userManualTitle: 'Download TermaGuard.AI User Manual (PDF)'
   },
   stationCard: {
     safeGatedAsleep: 'Safe (Gated Asleep)',
@@ -185,6 +195,7 @@ export const en = {
     block: '(Rembau Farm Block A)',
     satellite: 'Satellite',
     darkMap: 'Dark Map',
+    lightMap: 'Street Map',
     addStation: 'Add Station',
     resetView: 'Reset Map View',
     legendSafe: 'Safe / Baseline',
@@ -319,7 +330,7 @@ export const en = {
     standbyGated: '0 µA Standby • Gated',
     lastPrefix: 'Last:',
     solarPack: '2x 18650 Li-ion',
-    batteryPack: 'Li-SOCl2 Pack',
+    batteryPack: '1x 18650 Li-ion',
     editHardwareTitle: 'Edit Hardware & Station Parameters',
     logAuditTitle: 'Log Field Inspection / Ground Truth Audit'
   },

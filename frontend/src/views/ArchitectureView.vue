@@ -5,7 +5,7 @@ import {
   Layers,
   Server,
   Database,
-  Sun
+  Radio
 } from '@lucide/vue'
 
 const { tm } = useI18n()
@@ -56,7 +56,7 @@ const hardwareBom = computed(() => tm.value.architecture.hardwareBom)
             <div class="text-[10px] font-mono text-amber-400 uppercase font-bold mb-1">{{ $t('architecture.stage2Tag') }}</div>
             <h4 class="font-bold text-white mb-2 flex items-center gap-1">
               <span>{{ $t('architecture.stage2Title') }}</span>
-              <Sun :size="12" class="text-amber-400" />
+              <Radio :size="12" class="text-amber-400" />
             </h4>
             <ul class="text-[11px] text-slate-400 space-y-1 list-disc list-inside">
               <li>{{ $t('architecture.stage2Item1') }}</li>

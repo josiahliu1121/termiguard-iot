@@ -2,7 +2,7 @@
 import { onMounted } from 'vue'
 import Navbar from '@/components/Navbar.vue'
 import { usePlantationStore } from '@/stores/plantationStore'
-import { Trees, ShieldCheck, Heart } from '@lucide/vue'
+import { Trees, BookOpen, Download } from '@lucide/vue'
 
 const store = usePlantationStore()
 
@@ -12,7 +12,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="min-h-screen bg-[#090e11] text-slate-100 flex flex-col font-sans selection:bg-emerald-500 selection:text-white">
+  <div class="min-h-screen app-shell text-slate-100 flex flex-col font-sans selection:bg-emerald-500 selection:text-white transition-colors duration-200">
     <!-- Navbar -->
     <Navbar />
 
@@ -35,6 +35,16 @@ onMounted(async () => {
           <span>{{ $t('app.footerProject') }}</span>
           <span>&bull;</span>
           <span class="text-emerald-400 font-mono">{{ $t('app.footerStack') }}</span>
+          <span>&bull;</span>
+          <a
+            href="/TermaGuard_AI_User_Manual.pdf"
+            download="TermaGuard_AI_User_Manual.pdf"
+            class="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300 font-semibold transition-colors"
+          >
+            <BookOpen :size="12" />
+            <span>{{ $t('app.downloadManual') }}</span>
+            <Download :size="11" />
+          </a>
         </div>
       </div>
     </footer>

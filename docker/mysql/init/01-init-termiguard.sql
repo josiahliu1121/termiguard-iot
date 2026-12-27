@@ -181,7 +181,7 @@ CREATE TABLE alerts (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ============================================================================
--- 5. TABLE: gateway_info (Concentrator Gateway Tower Status)
+-- 5. TABLE: gateway_info (4G LTE Cellular Uplink Metadata)
 -- ============================================================================
 CREATE TABLE gateway_info (
   id VARCHAR(64) PRIMARY KEY,

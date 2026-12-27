@@ -42,7 +42,7 @@ watch(() => props.stationToEdit, (val) => {
       moistureThreshold: val.moistureThreshold || 65.0,
       samplingFrequencyMinutes: val.samplingFrequencyMinutes || 15,
       heartbeatIntervalHours: val.heartbeatIntervalHours || 24,
-      isSolarPowered: val.type === 'master'
+      isSolarPowered: false
     }
   } else {
     form.value = {
@@ -75,7 +75,7 @@ function handleSubmit() {
     moistureThreshold: Number(form.value.moistureThreshold),
     samplingFrequencyMinutes: Number(form.value.samplingFrequencyMinutes),
     heartbeatIntervalHours: Number(form.value.heartbeatIntervalHours),
-    isSolarPowered: form.value.type === 'master',
+    isSolarPowered: false,
     isProfileComplete: true
   })
   emit('close')
